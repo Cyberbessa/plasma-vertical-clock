@@ -1,0 +1,5 @@
+# editor and OS leftovers
+*~
+.DS_Store
+.idea/
+.vscode/
