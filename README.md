@@ -72,8 +72,15 @@ the mouse, so the clock is a `MouseArea` that toggles `expanded` — and it capt
 *press*, not on click: Plasma closes an open popup the moment the button goes down, so reading
 `expanded` inside `onClicked` would find it already false and reopen what you meant to close.
 
-What the popup deliberately leaves out is the agenda list and the extra time-zone clocks. Those
-are the parts of the built-in clock that do need `org.kde.plasma.private.digitalclock`.
+**Calendar events** are optional and off by default. The *Calendar events* settings page lists the
+same plugins the built-in clock uses — holidays, astronomical events, and, with `kdepim-addons`
+installed, PIM events from calendar accounts such as CalDAV or Nextcloud. Enabling one marks the
+days that have events and lists the selected day's events beside the month. Plugins with
+settings of their own get a page in the same dialog once enabled and applied. All of it goes
+through `org.kde.plasma.workspace.calendar`; nothing private is involved.
+
+What the popup deliberately leaves out is the extra time-zone clocks. Those are the part of the
+built-in clock that does need `org.kde.plasma.private.digitalclock`.
 
 ## The eight styles
 

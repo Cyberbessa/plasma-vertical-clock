@@ -83,6 +83,12 @@
             <default>-1</default>
         </entry>
 
+        <!-- Calendar event plugins shown in the popup, by plugin id. Same name
+             as the built-in digital clock's. Empty = plain month view. -->
+        <entry name="enabledCalendarPlugins" type="StringList">
+            <default></default>
+        </entry>
+
         <!-- Empty = use the Plasma theme font. -->
         <entry name="fontFamily" type="String">
             <default></default>

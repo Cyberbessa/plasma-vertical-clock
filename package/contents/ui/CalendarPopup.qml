@@ -24,9 +24,13 @@ PlasmaExtras.Representation {
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
     Kirigami.Theme.inherit: false
 
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 22
+    // With a calendar plugin enabled the popup doubles in width: the selected
+    // day's events on the left, the month on the right, like the built-in clock.
+    readonly property bool showAgenda: pluginsManager.enabledPlugins.length > 0
+
+    Layout.minimumWidth: Kirigami.Units.gridUnit * (showAgenda ? 45 : 22)
     Layout.minimumHeight: Kirigami.Units.gridUnit * 25
-    Layout.maximumWidth: Kirigami.Units.gridUnit * 40
+    Layout.maximumWidth: Kirigami.Units.gridUnit * (showAgenda ? 80 : 40)
     Layout.maximumHeight: Kirigami.Units.gridUnit * 40
 
     // The month view draws its own header, so the Representation's is left at
@@ -37,6 +41,11 @@ PlasmaExtras.Representation {
     // never reopens on whichever month was browsed to last.
     onExpandedChanged: monthView.resetToToday()
 
+    PlasmaCalendar.EventPluginsManager {
+        id: pluginsManager
+        enabledPlugins: Plasmoid.configuration.enabledCalendarPlugins
+    }
+
     PlasmaCalendar.MonthView {
         id: monthView
 
@@ -44,10 +53,14 @@ PlasmaExtras.Representation {
         // flush against the top of the popup. Spacing it away leaves a sliver of
         // dead band above the month name that the built-in calendar does not
         // have, and that reads as a misalignment rather than as breathing room.
-        anchors.fill: parent
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
         anchors.leftMargin: Kirigami.Units.smallSpacing
         anchors.rightMargin: Kirigami.Units.smallSpacing
         anchors.bottomMargin: Kirigami.Units.smallSpacing
+        width: (popup.showAgenda ? Math.round(parent.width / 2) : parent.width)
+            - anchors.leftMargin - anchors.rightMargin
 
         borderOpacity: 0.25
 
@@ -63,5 +76,29 @@ PlasmaExtras.Representation {
         // That header shows the time and the configured time zones, and reads
         // them off the private digital-clock interface. Off.
         showDigitalClockHeader: false
+
+        eventPluginsManager: pluginsManager
+    }
+
+    Kirigami.Separator {
+        id: divider
+
+        visible: popup.showAgenda
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.right: monthView.left
+        anchors.rightMargin: monthView.anchors.leftMargin
+    }
+
+    Loader {
+        active: popup.showAgenda
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: divider.left
+
+        sourceComponent: Agenda {
+            calendar: monthView
+        }
     }
 }

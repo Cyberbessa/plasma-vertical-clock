@@ -33,7 +33,8 @@ PlasmoidItem {
 
         source: "CalendarPopup.qml"
 
-        Layout.minimumWidth: Kirigami.Units.gridUnit * 22
+        // The popup is wider with the event list than without.
+        Layout.minimumWidth: item ? item.Layout.minimumWidth : Kirigami.Units.gridUnit * 22
         Layout.minimumHeight: Kirigami.Units.gridUnit * 25
         Layout.preferredWidth: Layout.minimumWidth
         Layout.preferredHeight: Layout.minimumHeight
